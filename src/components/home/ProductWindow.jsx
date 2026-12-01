@@ -69,7 +69,7 @@ export default function ProductWindow() {
       <div className="grid min-h-[420px] sm:grid-cols-[148px_minmax(0,1fr)]">
         <aside className="hidden content-start gap-0.5 bg-ink px-2.5 py-3.5 text-[12px] text-on-ink/60 sm:grid" aria-hidden="true">
           <div className="flex items-center gap-2 px-1.5 pb-3.5 text-[11px] font-bold tracking-[0.12em] text-on-ink">
-            <NityavaliMark size={20} />
+            <NityavaliMark size={20} tone="dark" />
             NITYAVALI
           </div>
           {SIDEBAR.map(([group, items]) => (

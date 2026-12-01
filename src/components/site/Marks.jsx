@@ -35,14 +35,20 @@ export function KnordMark({ size = 32, label }) {
   );
 }
 
-// Nityavali: an N whose last stroke kicks up into the arrow.
-export function NityavaliMark({ size = 32, label }) {
+// Nityavali: the 2026-11 logo (navy N with bars and an orange arrow), from the Nityavali brand files.
+// `tone="dark"` = the version drawn for dark backgrounds. Sizes come from public/brand/nityavali.
+export function NityavaliMark({ size = 32, label, tone = 'light' }) {
+  const file = size <= 32 ? 64 : size <= 96 ? 192 : 512;
   return (
-    <Square size={size} label={label}>
-      <path d="M17 50 V14 L39 46" stroke={WHITE} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M39 46 L39 30 L47 14" stroke="#1FA391" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M37.5 14 H47.5 V24" stroke="#1FA391" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-    </Square>
+    <img
+      src={`/brand/nityavali/nityavali-icon-${tone}-${file}.png`}
+      width={size}
+      height={size}
+      alt={label ?? ''}
+      aria-hidden={label ? undefined : true}
+      className="shrink-0 object-contain"
+      decoding="async"
+    />
   );
 }
 
