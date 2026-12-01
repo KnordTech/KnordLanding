@@ -35,8 +35,10 @@ privacy URL and the account-deletion page). MedOrbit enquiries from the demo for
 - **Leads**: the form posts to `/api/lead`, which forwards to the Nityavali CRM webhook. Set
   `NITYAVALI_WEBHOOK_URL` and `NITYAVALI_WEBHOOK_SECRET` in Vercel (see `.env.example`), for
   Preview deployments too if you want to test the form there.
-- **Logos** live in `src/components/site/Marks.jsx` (Knord: K with an orange arrow; Nityavali:
-  N with a teal arrow). The favicon is `public/favicon.svg`.
+- **Logos**: Knord's mark is drawn in `src/components/site/Marks.jsx` (K with an orange arrow). Nityavali uses its
+  2026-11 logo (navy N with bars and an orange arrow) as PNGs in `public/brand/nityavali` (light and dark versions; source:
+  branch `brand/nityavali-logo-2026-11` of Knord-Nityavali). MedOrbit's artwork is in `public/brand/medorbit`. The tab
+  icon is the Nityavali icon (`index.html`).
 - **Integration logos** come from the `simple-icons` package. Only show tools the app really
   connects to.
 - **Example data**: names and figures in the product mock-ups (Sunrise Clinics, ₹4.2Cr…) are
