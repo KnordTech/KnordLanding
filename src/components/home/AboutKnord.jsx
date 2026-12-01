@@ -1,5 +1,5 @@
 import Reveal, { Eyebrow } from '../site/Reveal.jsx';
-import { KnordMark, NextProductMark } from '../site/Marks.jsx';
+import { KnordMark } from '../site/Marks.jsx';
 
 const PRINCIPLES = [
   ['Rooted in real work', 'Nityavali was built alongside a live operations team, one release at a time.'],
@@ -21,8 +21,8 @@ export default function AboutKnord() {
             We build software for the businesses that keep things running.
           </h2>
           <p className="mt-3 max-w-[58ch] text-[16px] leading-[1.6] text-muted">
-            Knord is an India-based software company. Nityavali is our first product, and it is used every day by teams
-            that sell, deliver, support and renew.
+            Knord is an India-based software company. Nityavali is used every day by teams that sell, deliver, support and
+            renew. MedOrbit, our second product, helps hospitals grow through their referral networks and patient enquiries.
           </p>
           <div className="mt-7 grid gap-5 sm:grid-cols-3">
             {PRINCIPLES.map(([t, b]) => (
@@ -37,7 +37,7 @@ export default function AboutKnord() {
         <Reveal delay={0.1} className="relative grid content-between gap-6 overflow-hidden rounded-[22px] bg-ink p-[clamp(24px,4vw,44px)] text-on-ink">
           <div
             aria-hidden="true"
-            className="glow-drift pointer-events-none absolute -right-24 -top-24 h-[320px] w-[320px] rounded-full bg-[radial-gradient(closest-side,rgba(139,108,240,0.5),transparent)]"
+            className="glow-drift pointer-events-none absolute -right-24 -top-24 h-[320px] w-[320px] rounded-full bg-[radial-gradient(closest-side,rgba(20,209,198,0.45),transparent)]"
           />
           <div
             aria-hidden="true"
@@ -45,22 +45,22 @@ export default function AboutKnord() {
           />
           <div className="relative">
             <div className="flex items-center gap-3">
-              <NextProductMark size={40} />
-              <span className="rounded-full border border-on-ink/15 px-2.5 py-1 font-mono text-[11px] text-on-ink/70">Coming soon</span>
+              <img src="/brand/medorbit/medorbit-mark-on-dark.png" alt="" width="86" height="40" className="h-10 w-auto" />
+              <span className="rounded-full border border-on-ink/15 px-2.5 py-1 font-mono text-[11px] text-on-ink/70">New from Knord</span>
             </div>
             <h3 className="mt-5 text-[clamp(22px,2.6vw,28px)] font-bold leading-[1.15] tracking-[-0.02em]">
-              We&apos;re already building what&apos;s next.
+              MedOrbit: hospital growth, connected.
             </h3>
             <p className="mt-2 text-[15px] leading-[1.55] text-on-ink/60">
-              A new Knord product for operations teams is in the works, while Nityavali keeps getting better every
-              release.
+              Referring doctors, patient enquiries and the growth team in one place, beside the hospital information
+              system. Built for Indian hospitals, with data hosted in India.
             </p>
           </div>
           <a
-            href="#demo"
+            href="/medorbit"
             className="relative inline-flex w-fit items-center gap-2 rounded-[10px] bg-on-ink px-4 py-2.5 text-[14px] font-semibold text-ink transition hover:-translate-y-px"
           >
-            Keep me posted →
+            Explore MedOrbit →
           </a>
         </Reveal>
       </div>

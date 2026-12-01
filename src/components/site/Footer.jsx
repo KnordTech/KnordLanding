@@ -12,6 +12,15 @@ const COLUMNS = [
     ],
   },
   {
+    title: 'MedOrbit',
+    links: [
+      { href: '/medorbit', label: 'Overview' },
+      { href: '/medorbit#modules', label: 'Modules' },
+      { href: '/medorbit#demo', label: 'Book a walkthrough' },
+      { href: '/privacy/medorbit', label: 'MedOrbit privacy' },
+    ],
+  },
+  {
     title: 'Company',
     links: [
       { href: '/#knord', label: 'About Knord' },
@@ -25,7 +34,7 @@ export default function Footer() {
   return (
     <footer className="px-[clamp(16px,4vw,40px)] pb-10 pt-14 text-[14px] text-muted">
       <div className="mx-auto max-w-[1180px]">
-        <div className="grid grid-cols-2 gap-7 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-7 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <a href="/#top" aria-label="Knord Technologies home">
               <Logo product={false} />
@@ -60,7 +69,7 @@ export default function Footer() {
         </div>
         <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-line pt-5 text-[13px]">
           <span>&copy; {new Date().getFullYear()} Knord Technologies. All rights reserved.</span>
-          <span>Nityavali is a Knord Technologies product.</span>
+          <span>Nityavali and MedOrbit are Knord Technologies products.</span>
         </div>
       </div>
     </footer>

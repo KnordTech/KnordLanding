@@ -152,9 +152,22 @@ const SECTIONS = [
 ];
 
 export default function PrivacyPage() {
+  return (
+    <PolicyLayout
+      docTitle="Data Privacy Policy — Knord Technologies"
+      title="Data Privacy Policy"
+      lastUpdated="26 August 2026"
+      intro="This policy explains how Knord Technologies handles personal information collected through our websites, forms, and product integrations. Use this page as the public privacy URL when configuring third-party apps and messaging integrations."
+      sections={SECTIONS}
+    />
+  );
+}
+
+/** Shared layout for Knord's policy pages (/privacy, /privacy/medorbit). */
+export function PolicyLayout({ docTitle, title, lastUpdated, intro, sections }) {
   useEffect(() => {
-    document.title = 'Data Privacy Policy — Knord Technologies';
-  }, []);
+    document.title = docTitle;
+  }, [docTitle]);
 
   return (
     <div
@@ -197,23 +210,20 @@ export default function PrivacyPage() {
             className="mt-3 text-[32px] font-extrabold tracking-[-0.02em] sm:text-[40px]"
             style={{ color: 'var(--heading)' }}
           >
-            Data Privacy Policy
+            {title}
           </h1>
           <p className="mt-3 text-[15px]" style={{ color: 'var(--text-muted)' }}>
-            Last updated: 26 August 2026
+            Last updated: {lastUpdated}
           </p>
           <p
             className="mt-6 text-[16px] leading-[1.7]"
             style={{ color: 'var(--text-muted)' }}
           >
-            This policy explains how Knord Technologies handles personal
-            information collected through our websites, forms, and product
-            integrations. Use this page as the public privacy URL when
-            configuring third-party apps and messaging integrations.
+            {intro}
           </p>
 
           <div className="mt-12 flex flex-col gap-10">
-            {SECTIONS.map((section) => (
+            {sections.map((section) => (
               <section key={section.id} id={section.id}>
                 <h2
                   className="text-[20px] font-bold tracking-[-0.01em]"
@@ -221,7 +231,7 @@ export default function PrivacyPage() {
                 >
                   {section.title}
                 </h2>
-                {section.body.map((paragraph) => (
+                {(section.body ?? []).map((paragraph) => (
                   <p
                     key={paragraph.slice(0, 48)}
                     className="mt-3 text-[15.5px] leading-[1.7]"

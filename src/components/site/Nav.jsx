@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Logo from './Logo.jsx';
-import { NityavaliMark, NextProductMark } from './Marks.jsx';
+import { NityavaliMark } from './Marks.jsx';
+import { MedOrbitMark } from '../../pages/MedOrbitPage.jsx';
 
 const LINKS = [
   { href: '#workflow', label: 'Workflow' },
@@ -98,13 +99,13 @@ export default function Nav() {
                       <span className="text-[13px] text-muted">Operations platform, from CRM to renewals</span>
                     </span>
                   </a>
-                  <a href="#knord" onClick={() => setProductsOpen(false)} className="grid grid-cols-[36px_1fr] items-center gap-3 rounded-xl p-2.5 hover:bg-canvas">
-                    <NextProductMark size={36} />
+                  <a href="/medorbit" onClick={() => setProductsOpen(false)} className="grid grid-cols-[36px_1fr] items-center gap-3 rounded-xl p-2.5 hover:bg-canvas">
+                    <MedOrbitMark size={36} />
                     <span>
                       <span className="flex items-center gap-2 text-[14.5px] font-semibold">
-                        Next product <span className="chip plain">Coming soon</span>
+                        MedOrbit <span className="chip">New</span>
                       </span>
-                      <span className="text-[13px] text-muted">We are already building what&apos;s next</span>
+                      <span className="text-[13px] text-muted">Hospital growth CRM, from referral to visit</span>
                     </span>
                   </a>
                 </motion.div>
@@ -160,7 +161,7 @@ export default function Nav() {
             aria-label="Mobile"
           >
             <div className="grid pb-4" onClick={(e) => e.target.tagName === 'A' && setMenuOpen(false)}>
-              {[...LINKS, { href: '#knord', label: 'About Knord' }, { href: SIGN_IN_URL, label: 'Sign in' }, { href: '#demo', label: 'Book a demo' }].map((l) => (
+              {[...LINKS, { href: '/medorbit', label: 'MedOrbit — hospital growth CRM' }, { href: '#knord', label: 'About Knord' }, { href: SIGN_IN_URL, label: 'Sign in' }, { href: '#demo', label: 'Book a demo' }].map((l) => (
                 <a key={l.href} href={l.href} className="border-b border-line px-1 py-3 font-medium">
                   {l.label}
                 </a>
