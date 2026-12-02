@@ -1,4 +1,8 @@
-"""Generate the Knord / Nityavali brand pack and the website's link-preview image."""
+"""Generate the Knord brand pack and the website's link-preview image.
+
+Nityavali files come from its 2026-11 logo (raster source): run brand/nityavali.py instead.
+The NITYAVALI strokes below are the retired mark and are no longer drawn anywhere.
+"""
 import os
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -161,7 +165,9 @@ def og_image(path):
     f_brand = ImageFont.truetype(SANS_BOLD, S(26))
     d.text((S(136), S(98)), 'Knord', font=f_brand, fill=hex2rgba(INK), anchor='ls')
     d.text((S(222), S(98)), '/', font=f_brand, fill=hex2rgba('#D6D3D1'), anchor='ls')
-    draw_mark(img, NITYAVALI, S(248), S(68), S(44))
+    # Nityavali's 2026-11 icon (raster), in the slot the old mark used
+    icon = Image.open(os.path.join(HERE, 'source', 'nityavali-2026-11', 'nityavali-icon-light.png')).convert('RGBA').resize((S(52), S(52)), Image.LANCZOS)
+    img.alpha_composite(icon, (S(244), S(64)))
     d.text((S(304), S(98)), 'Nityavali', font=f_brand, fill=hex2rgba(INK), anchor='ls')
     # headline
     f_h = ImageFont.truetype(SANS_BOLD, S(66))
@@ -192,7 +198,7 @@ def og_image(path):
 def main():
     for sub in ('svg', 'png', 'social', 'email'):
         os.makedirs(os.path.join(OUT, sub), exist_ok=True)
-    for name, strokes in (('knord', KNORD), ('nityavali', NITYAVALI)):
+    for name, strokes in (('knord', KNORD),):  # Nityavali: brand/nityavali.py
         with open(os.path.join(OUT, 'svg', f'{name}-mark.svg'), 'w', encoding='utf-8') as f:
             f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">{mark_svg_body(strokes)}</svg>\n')
         for s in (16, 32, 48, 64, 128, 180, 192, 256, 512, 1024):
@@ -202,13 +208,9 @@ def main():
         sfx = '-dark' if dark else ''
         with open(os.path.join(OUT, 'svg', f'knord-lockup{sfx}.svg'), 'w', encoding='utf-8') as f:
             f.write(lockup_svg(KNORD, 'Knord', 'TECHNOLOGIES', dark) + '\n')
-        with open(os.path.join(OUT, 'svg', f'nityavali-lockup{sfx}.svg'), 'w', encoding='utf-8') as f:
-            f.write(lockup_svg(NITYAVALI, 'Nityavali', 'by Knord Technologies', dark) + '\n')
         lockup_png(KNORD, 'Knord', 'TECHNOLOGIES', os.path.join(OUT, 'png', f'knord-lockup{sfx}@2x.png'), dark, 144)
-        lockup_png(NITYAVALI, 'Nityavali', 'by Knord Technologies', os.path.join(OUT, 'png', f'nityavali-lockup{sfx}@2x.png'), dark, 144)
     # email signatures: white background (most mail clients), ~240px wide shown at half size
     lockup_png(KNORD, 'Knord', 'TECHNOLOGIES', os.path.join(OUT, 'email', 'knord-email-signature.png'), False, 96, bg='#FFFFFF')
-    lockup_png(NITYAVALI, 'Nityavali', 'by Knord Technologies', os.path.join(OUT, 'email', 'nityavali-email-signature.png'), False, 96, bg='#FFFFFF')
     og_image(os.path.join(PUBLIC, 'og-image.png'))
     print('ok')
 
