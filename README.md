@@ -32,13 +32,12 @@ privacy URL and the account-deletion page). MedOrbit enquiries from the demo for
 
 ## Things to know
 
-- **Leads**: the demo forms post to Nityavali's *Website form* lead source for the Knord workspace
-  (`NITYAVALI_FORM_URL` in `src/lib/postLead.js`, form `wf_b2e32336734776b6a07f`, https only). The first line of
-  each lead's note says the product (`Product: Nityavali` on the home page, `Product: MedOrbit` on /medorbit),
-  with the page address and UTM tags. If Nityavali is unreachable the form falls back to `/api/lead`, which
-  forwards to the Nityavali CRM webhook. Set
-  `NITYAVALI_WEBHOOK_URL` and `NITYAVALI_WEBHOOK_SECRET` in Vercel (see `.env.example`), for
-  Preview deployments too if you want to test the form there.
+- **Leads**: the demo forms post to `/api/lead` (Vercel function), which sends each lead to Nityavali's *Website
+  form* lead source of the Knord workspace, server to server (`DEFAULT_FORM_URL` in `lib/submitLead.js`, form
+  `wf_b2e32336734776b6a07f`; override with `NITYAVALI_FORM_URL`). No secret is needed. The first line of each lead's
+  note names the product (`Product: Nityavali` / `Product: MedOrbit`), with the page address and UTM tags. If
+  Nityavali refuses a lead, the visitor sees its reason and Vercel's function log has the details. Only when
+  Nityavali cannot be reached does it fall back to the older secret webhook (`NITYAVALI_WEBHOOK_SECRET`), if set.
 - **Logos**: Knord's mark is drawn in `src/components/site/Marks.jsx` (K with an orange arrow). Nityavali uses its
   2026-11 logo (navy N with bars and an orange arrow) as PNGs in `public/brand/nityavali` (light and dark versions; source:
   branch `brand/nityavali-logo-2026-11` of Knord-Nityavali). MedOrbit's artwork is in `public/brand/medorbit`. The tab
