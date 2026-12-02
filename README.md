@@ -32,7 +32,11 @@ privacy URL and the account-deletion page). MedOrbit enquiries from the demo for
 
 ## Things to know
 
-- **Leads**: the form posts to `/api/lead`, which forwards to the Nityavali CRM webhook. Set
+- **Leads**: the demo forms post to Nityavali's *Website form* lead source for the Knord workspace
+  (`NITYAVALI_FORM_URL` in `src/lib/postLead.js`, form `wf_b2e32336734776b6a07f`, https only). The first line of
+  each lead's note says the product (`Product: Nityavali` on the home page, `Product: MedOrbit` on /medorbit),
+  with the page address and UTM tags. If Nityavali is unreachable the form falls back to `/api/lead`, which
+  forwards to the Nityavali CRM webhook. Set
   `NITYAVALI_WEBHOOK_URL` and `NITYAVALI_WEBHOOK_SECRET` in Vercel (see `.env.example`), for
   Preview deployments too if you want to test the form there.
 - **Logos**: Knord's mark is drawn in `src/components/site/Marks.jsx` (K with an orange arrow). Nityavali uses its
