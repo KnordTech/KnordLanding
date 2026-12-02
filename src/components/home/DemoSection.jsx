@@ -39,6 +39,7 @@ export default function DemoSection() {
         </div>
         <div className="relative">
           <LeadForm
+            product="Nityavali"
             submitLabel="Request my demo"
             messageLabel="What would you like to see?"
             messagePlaceholder="Your team size, the modules you care about, or a problem you want solved."

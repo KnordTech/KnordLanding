@@ -19,7 +19,7 @@ const EMPTY = {
 };
 
 export default function LeadForm({
-  product = '',
+  product = 'Nityavali',
   submitLabel = 'Send',
   messageLabel = 'How can we help?',
   messagePlaceholder = 'Tell us about your team and what you need.',
@@ -50,9 +50,8 @@ export default function LeadForm({
         email: fields.email.trim(),
         phone: fields.phone.trim(),
         city: fields.city.trim(),
-        // the CRM receives every form; the product tag tells the team which one the enquiry is for
-        message: product ? `[${product}] ${fields.message.trim()}`.trim() : fields.message.trim(),
-      });
+        message: fields.message.trim(),
+      }, product);
       setStatus('success');
     } catch (err) {
       setStatus('idle');
