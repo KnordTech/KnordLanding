@@ -10,7 +10,7 @@ export async function postLead(fields, product) {
   const res = await fetch('/api/lead', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...fields, message, pageUrl: window.location.href, externalId: crypto.randomUUID(), ...getUtms() }),
+    body: JSON.stringify({ ...fields, message, product, pageUrl: window.location.href, externalId: crypto.randomUUID(), ...getUtms() }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'Could not send your request. Please try again.');
